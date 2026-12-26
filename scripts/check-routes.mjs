@@ -4,7 +4,7 @@ import { writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 const url = (process.env.BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 const routes = ["/", "/app", "/app/questionnaire", "/features", "/demo-user", "/demo-admin", "/admin", "/data", "/security", "/architecture", "/audit", "/documentation", "/presentation", "/pitchdeck", "/launch", "/prompt"];
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args: process.env.EDGE_IP ? [`--host-resolver-rules=MAP ${new URL(process.env.BASE_URL).hostname} ${process.env.EDGE_IP}`] : [] });
 async function check(route) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }), problems = []; let status = 0;
   try {

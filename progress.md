@@ -3,3 +3,6 @@
 - 15:29 skeleton live at https://proofready.vercel.app, repo pushed, no secret in git. Four builders started 15:28.
 - 15:37 joined: unit tests, lint, build run; eval 15/15, bias 6/6.
 - 15:41 round 1 live: 7/10 claim tests, 15/16 routes. Fixed dialog-in-paragraph hydration error (F5) and a wrong F1 test pattern.
+- 15:42 round 2: the site timed out from the build machine. Cause: its DNS returned two edge addresses that did not accept connections from there; other addresses of the same site answered.
+- 15:50 round 3: 10 of 10 claim tests and 16 of 16 routes pass on the live site, tested through a working address.
+- 15:51 results published. The 30-minute target ended at 15:48.

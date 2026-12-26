@@ -42,3 +42,7 @@ Set the same variables in Vercel, then run `vercel deploy --prod`. The region is
 ## Limits
 
 Not an audit, a certification or legal advice. The demo has no login and uses a subset of controls and a fixed date, 26 Dec 2026. Personal names are not masked.
+
+## Testing behind a broken DNS route
+
+If your DNS returns an address you cannot reach, set `EDGE_IP` to a working address of the same host. The hostname and TLS checks do not change.

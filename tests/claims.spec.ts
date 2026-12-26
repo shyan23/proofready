@@ -19,7 +19,7 @@ async function readiness(page: Page) {
     const box = page.getByTestId(`readiness-${id}`);
     await expect(box).toContainText(pct);
     await expect(box).toContainText(COUNTS);
-    await expect(box).toContainText(new RegExp(`\\b${pass}\\b[\\s\\S]*\\b${total}\\b`));
+    await expect(box).toContainText(`${pass} of ${total} controls`);
   }
 }
 test("F1 Readiness per framework", async ({ page }) => { await readiness(page); });

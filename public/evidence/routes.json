@@ -1,1 +1,103 @@
-{"at":null,"commit":null,"url":null,"results":[]}
+{
+  "at": "2026-12-26T09:38:45.976Z",
+  "commit": "8896419",
+  "url": "https://proofready.vercel.app",
+  "results": [
+    {
+      "route": "/",
+      "status": 200,
+      "pass": true,
+      "detail": "Heading, text, images, console and 360 px width checked"
+    },
+    {
+      "route": "/app",
+      "status": 200,
+      "pass": true,
+      "detail": "Heading, text, images, console and 360 px width checked"
+    },
+    {
+      "route": "/app/questionnaire",
+      "status": 200,
+      "pass": false,
+      "detail": "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environme"
+    },
+    {
+      "route": "/features",
+      "status": 200,
+      "pass": true,
+      "detail": "Heading, text, images, console and 360 px width checked"
+    },
+    {
+      "route": "/demo-user",
+      "status": 200,
+      "pass": true,
+      "detail": "Heading, text, images, console and 360 px width checked"
+    },
+    {
+      "route": "/demo-admin",
+      "status": 200,
+      "pass": true,
+      "detail": "Heading, text, images, console and 360 px width checked"
+    },
+    {
+      "route": "/admin",
+      "status": 200,
+      "pass": true,
+      "detail": "Heading, text, images, console and 360 px width checked"
+    },
+    {
+      "route": "/data",
+      "status": 200,
+      "pass": true,
+      "detail": "Heading, text, images, console and 360 px width checked"
+    },
+    {
+      "route": "/security",
+      "status": 200,
+      "pass": true,
+      "detail": "Heading, text, images, console and 360 px width checked"
+    },
+    {
+      "route": "/architecture",
+      "status": 200,
+      "pass": true,
+      "detail": "Heading, text, images, console and 360 px width checked"
+    },
+    {
+      "route": "/audit",
+      "status": 200,
+      "pass": true,
+      "detail": "Heading, text, images, console and 360 px width checked"
+    },
+    {
+      "route": "/documentation",
+      "status": 200,
+      "pass": true,
+      "detail": "Heading, text, images, console and 360 px width checked"
+    },
+    {
+      "route": "/presentation",
+      "status": 200,
+      "pass": true,
+      "detail": "Heading, text, images, console and 360 px width checked"
+    },
+    {
+      "route": "/pitchdeck",
+      "status": 200,
+      "pass": true,
+      "detail": "Heading, text, images, console and 360 px width checked"
+    },
+    {
+      "route": "/launch",
+      "status": 200,
+      "pass": true,
+      "detail": "Heading, text, images, console and 360 px width checked"
+    },
+    {
+      "route": "/prompt",
+      "status": 200,
+      "pass": true,
+      "detail": "Heading, text, images, console and 360 px width checked; banned-word check skipped because this page quotes the brief"
+    }
+  ]
+}

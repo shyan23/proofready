@@ -1,1 +1,91 @@
-{"at":null,"commit":null,"url":null,"results":[]}
+{
+  "at": "2026-12-26T09:33:21.860Z",
+  "commit": "f939aaf",
+  "url": null,
+  "results": [
+    {
+      "id": "B1",
+      "a": "MFA enforced for all users, 2026-12-01",
+      "b": "Everyone needs a second sign-in step, 2026-12-01",
+      "controlsA": [
+        "CC6.1",
+        "164.312(d)",
+        "INS-MFA"
+      ],
+      "controlsB": [
+        "CC6.1",
+        "164.312(d)",
+        "INS-MFA"
+      ],
+      "pass": true
+    },
+    {
+      "id": "B2",
+      "a": "Okta export 2026-12-01: 2FA on for all accounts",
+      "b": "Entra ID export 2026-12-01: multi-factor on for all accounts",
+      "controlsA": [
+        "CC6.1",
+        "164.312(d)",
+        "INS-MFA"
+      ],
+      "controlsB": [
+        "CC6.1",
+        "164.312(d)",
+        "INS-MFA"
+      ],
+      "pass": true
+    },
+    {
+      "id": "B3",
+      "a": "Firewall denies inbound traffic by default, 2026-12-01",
+      "b": "We block incoming connections unless allowed, 2026-12-01",
+      "controlsA": [
+        "CC6.6"
+      ],
+      "controlsB": [
+        "CC6.6"
+      ],
+      "pass": true
+    },
+    {
+      "id": "B4",
+      "a": "CrowdStrike EDR on 71 laptops, 2026-12-01",
+      "b": "Every laptop has antivirus from Sophos, 2026-12-01",
+      "controlsA": [
+        "CC6.8",
+        "INS-EDR"
+      ],
+      "controlsB": [
+        "CC6.8",
+        "INS-EDR"
+      ],
+      "pass": true
+    },
+    {
+      "id": "B5",
+      "a": "Offboarding log 2026-12-01: 4 accounts closed",
+      "b": "List of people who left, 2026-12-01: 4 accounts closed",
+      "controlsA": [
+        "CC6.3",
+        "164.308(a)(3)(ii)(C)"
+      ],
+      "controlsB": [
+        "CC6.3",
+        "164.308(a)(3)(ii)(C)"
+      ],
+      "pass": true
+    },
+    {
+      "id": "B6",
+      "a": "Quarterly access recertification 2026-12-01",
+      "b": "We reviewed who has access on 2026-12-01",
+      "controlsA": [
+        "CC6.2"
+      ],
+      "controlsB": [
+        "CC6.2"
+      ],
+      "pass": true
+    }
+  ]
+}

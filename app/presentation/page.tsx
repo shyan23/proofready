@@ -1,4 +1,23 @@
-import { PageTitle } from "@/components/ui";
+import type { Metadata } from "next";
+import { ButtonLink, PageTitle } from "@/components/ui";
+import { Deck, type Slide } from "@/components/pages/deck";
+import { Bars, Flow, Sum } from "@/components/pages/charts";
+import { SEED, AS_OF } from "@/lib/seed";
+import { deriveState, pct } from "@/lib/rules";
+export const metadata: Metadata = { title: "Presentation" };
+const s = deriveState(SEED), g = s.gaps[0], soc = s.readiness[0], color = (n: number) => n >= 80 ? "#1b6b45" : n >= 60 ? "#855200" : "#ad2419";
+const fixed = deriveState({ ...SEED, evidence: [...SEED.evidence, { id: "FIX", title: "Re-check", source: "Person", kind: "export", text: "Re-check", date: AS_OF, controls: ["CC6.1"], recheck: true, synthetic: true }] }).readiness[0];
+const n = (st: string) => s.evidence.filter((e) => e.status === st).length;
+const slides: Slide[] = [
+  { title: "Know where you stand", text: "Each framework gets one score. Controls are required safeguards; critical ones count three times as much as normal ones.", visual: <Bars label="Readiness" max={100} data={s.readiness.map((r) => ({ label: `${r.framework.name}, ${r.passing} of ${r.total} controls`, value: r.pct, text: pct(r.pct), color: color(r.pct) }))} />, caption: "Readiness of the synthetic sample company." },
+  { title: "Paste the proof you have", text: "Evidence is a dated record showing a control works. ProofReady finds the controls it proves and quotes the line.", visual: <Flow label="Mapping" steps={[{ name: "Identity policy v3", note: "Approved 2026-09-01", tone: "person" }, { name: "CC6.1, 164.312(d), INS-MFA", note: "Matched controls" }, { name: "Valid until 1 Sep 2027", note: "12 months from approval, rule R1" }]} />, caption: "One evidence item and what it maps to." },
+  { title: "Old proof stops counting", text: "Every item has an expiry date. Expired and undated items are flagged before a buyer finds them.", visual: <Bars label="Evidence items" max={s.evidence.length} data={[{ label: "Valid", value: n("valid"), text: `${n("valid")}`, color: "#1b6b45" }, { label: "Expiring within 30 days", value: n("expiring"), text: `${n("expiring")}`, color: "#855200" }, { label: "Expired", value: n("expired"), text: `${n("expired")}`, color: "#ad2419" }, { label: "No date", value: n("rejected"), text: `${n("rejected")}`, color: "#ad2419" }, { label: "Shows a failure", value: n("shows failure"), text: `${n("shows failure")}`, color: "#ad2419" }]} />, caption: `The ${s.evidence.length} sample evidence items by status.` },
+  { title: "Fix the right thing first", text: "Gaps are ranked by weight, frameworks affected and deadline. The sum is always shown.", visual: <Sum rows={[["Weight, critical", `${g.weight}`], ["Frameworks affected", `× ${g.frameworks.length}`], [`Urgency, ${g.days} days left`, `× ${g.urgency.toFixed(1)}`]]} total={["Admin MFA priority", `${g.priority}`]} />, caption: "The first gap in the sample company." },
+  { title: "See what a fix is worth", text: "Turning on multi-factor authentication for three admins moves SOC 2 readiness at once.", visual: <Bars label="SOC 2 readiness" max={100} data={[{ label: "Before", value: soc.pct, text: pct(soc.pct), color: color(soc.pct) }, { label: "After", value: fixed.pct, text: pct(fixed.pct), color: color(fixed.pct) }]} />, caption: `From ${soc.earned} to ${fixed.earned} of ${soc.weight} weighted points.` },
+  { title: "Answer without overstating", text: "Yes needs valid proof for every control. Some proof means Partial. None means No.", visual: <Sum rows={[["All controls proven", "Yes"], ["Some proven", "Partial"], ["None proven", "No"]]} total={["No matching control", "Needs human answer"]} />, caption: "How code sets each answer, rule R9." },
+  { title: "A person decides", text: "The owner approves, rejects or lowers each answer with a reason. Sending stays locked until then.", visual: <Flow label="Approval" steps={[{ name: "Draft", note: "Queued with its evidence", tone: "model" }, { name: "Owner decides", note: "A reason is required", tone: "person" }, { name: "Send unlocks", note: "The server checks the approval" }]} />, caption: "The path from draft to buyer." },
+  { title: "Keep a record you can check", text: "Each log entry is sealed to the one before it. Change one, and the check points to it.", visual: <Flow label="Log chain" steps={[{ name: "Entry 1", note: "Its hash is stored in entry 2" }, { name: "Entry 2", note: "Its hash is stored in entry 3" }, { name: "Entry 3", note: "Any edit breaks the chain here" }]} />, caption: "How log entries are linked." },
+];
 export default function Page() {
-  return <PageTitle title="How ProofReady works">ProofReady turns security evidence into readiness scores, ranked gaps and answers that never claim more than the evidence proves.</PageTitle>;
+  return <><PageTitle title="How ProofReady works">Eight slides for the person who has to answer the questionnaire. All figures come from the synthetic sample company.</PageTitle><Deck label="Presentation slides" slides={slides} /><p className="mt-8"><ButtonLink href="/demo-user" look="primary">Try it as Maya</ButtonLink></p></>;
 }

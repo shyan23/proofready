@@ -1,2 +1,4 @@
 - 15:18 start. Fresh folder.
 - 15:22 re-run: scaffold found, continued. 15:26 rules + 7 unit tests pass. 15:27 contracts written.
+- 15:29 skeleton live at https://proofready.vercel.app, repo pushed, no secret in git. Four builders started 15:28.
+- 15:37 joined: unit tests, lint, build run; eval 15/15, bias 6/6.

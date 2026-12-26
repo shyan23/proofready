@@ -1,0 +1,8 @@
+export type AgentDef = { id: "reader" | "validator" | "prioritiser" | "drafter"; name: string; job: string; engine: string; model: string | null; input: string; tools: string[]; output: string; limit: string; escalate: string };
+export const AGENTS: AgentDef[] = [
+  { id: "reader", name: "Reader", job: "Map evidence to controls", engine: "20b model", model: "openai/gpt-oss-20b", input: "Masked text", tools: ["Read controls"], output: "Control IDs, quoted line, date, confidence", limit: "Cannot pass a control", escalate: "Confidence below 0.7, or a possible breach (R14)" },
+  { id: "validator", name: "Validator", job: "Pass or fail each control", engine: "Code", model: null, input: "Mapped evidence", tools: ["Dates", "Rules R1 to R12"], output: "Status, rule IDs, expiry", limit: "Never deletes", escalate: "Conflicts between a policy and an export (R11)" },
+  { id: "prioritiser", name: "Prioritiser", job: "Rank gaps", engine: "Code", model: null, input: "Failing controls and deadlines", tools: ["Calculator"], output: "Ranked gaps with the formula", limit: "Proposes only", escalate: "A critical gap due within 30 days" },
+  { id: "drafter", name: "Drafter", job: "Draft questionnaire answers", engine: "120b model", model: "openai/gpt-oss-120b", input: "The question and valid evidence only", tools: ["Read evidence"], output: "Answer, evidence IDs, text under 60 words", limit: "Cannot send; the Validator downgrades any Yes that breaks R9", escalate: "A question that matches no control" },
+];
+export const LIMITS = { modelCallsPerRun: 2, liveRunsPerHour: 5, timeoutSeconds: 20, maxOutputTokens: 1500, answerWords: 60 };

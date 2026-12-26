@@ -1,0 +1,10 @@
+import claims from "@/public/evidence/claims.json";
+import routes from "@/public/evidence/routes.json";
+import evals from "@/public/evidence/eval.json";
+import bias from "@/public/evidence/bias.json";
+export type ProofFile<T> = { at: string | null; commit: string | null; url: string | null; results: T[] };
+export type ClaimResult = { id: string; pass: boolean; detail: string };
+export type RouteResult = { route: string; status: number; pass: boolean; detail: string };
+export type EvalResult = { id: string; kind: "normal" | "edge" | "injection" | "refusal"; input: string; expected: string; actual: string; pass: boolean; engine: string };
+export type BiasResult = { id: string; a: string; b: string; controlsA: string[]; controlsB: string[]; pass: boolean };
+export const CLAIMS = claims as ProofFile<ClaimResult>, ROUTES = routes as ProofFile<RouteResult>, EVALS = evals as ProofFile<EvalResult>, BIAS = bias as ProofFile<BiasResult>;

@@ -1,0 +1,2 @@
+- 15:18 start. Fresh folder.
+- 15:22 re-run: scaffold found, continued. 15:26 rules + 7 unit tests pass. 15:27 contracts written.

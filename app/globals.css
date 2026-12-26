@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@theme inline {
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+@theme {
+  --color-paper: #fbfcfc; --color-sheet: #ffffff; --color-ink: #23282c; --color-soft: #545d63; --color-rule: #ccd4d6; --color-wash: #eef2f2;
+  --color-pass: #1b6b45; --color-pass-wash: #e4f2ea; --color-warn: #855200; --color-warn-wash: #fbf0da; --color-fail: #ad2419; --color-fail-wash: #fbe9e7;
+}
+@layer base {
+  html { background: var(--color-paper); color: var(--color-ink); -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); line-height: 1.55; }
+  h1, h2, h3 { font-weight: 600; line-height: 1.18; letter-spacing: -0.012em; text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+  button, summary, select { cursor: pointer; } button:disabled { cursor: not-allowed; }
+  code, .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  input, select, textarea { font-size: 16px; }
+}
+@layer components {
+  /* a ledger total: single rule above, double rule below */
+  .total { border-top: 1px solid var(--color-ink); border-bottom: 4px double var(--color-ink); }
+  .link { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .link:hover { text-decoration-thickness: 2px; }
+  .ledger { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9375rem; }
+  .ledger th { font-weight: 600; border-bottom: 1px solid var(--color-ink); padding: 0.5rem 0.75rem 0.5rem 0; vertical-align: bottom; }
+  .ledger td { border-bottom: 1px solid var(--color-rule); padding: 0.6rem 0.75rem 0.6rem 0; vertical-align: top; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
